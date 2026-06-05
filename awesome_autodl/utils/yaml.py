@@ -13,8 +13,6 @@ def load_yaml(file_path):
 
 def dump_yaml(data, indent=2, path=None):
     class NoAliasSafeDumper(yaml.SafeDumper):
-        def ignore_aliases(self, data):
-            return True
 
     xstr = yaml.dump(
         data,

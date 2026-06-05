@@ -42,14 +42,6 @@ class BibAbbreviations:
             keys = sorted(keys)
         return keys
 
-    def decode(self, line):
-        head = "@STRING{"
-        assert len(line) > len(head)
-        assert line[: len(head)] == head and line[-1] == "}"
-        line = line[len(head) : -1]
-        key, value = line.split("=")
-        key, value = key.strip(" "), value.strip(" ")
-        return key, value
 
     def __repr__(self):
         return f"{self.__class__.__name__}(" + f"{len(self)} abbrev pairs)"
